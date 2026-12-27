@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "PlaneLyricCellNFT",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "PlaneLyricCellNFT is an immutable ERC-721 collection on Ethereum mainnet. Its parameterless constructor fixes soundNFT to 0x7e84608894f8e5138611166845c68c63f5d9b6f5 and treasury to 0x293a101C65A367263141E0F354f1c6fCD190CEf3. Plane Sound Lyric Cells (PLNLYR) has a cap of 10,000 editions, one per scaffold hash. Each mint credits 0.005 ETH for withdrawal. Standalone mints credit the treasury in full. Linked mints credit 70% to the sound token owner at mint, 15% to its creator and the remainder to the treasury. ERC-2981 reports a 2% royalty to the treasury."
+}
