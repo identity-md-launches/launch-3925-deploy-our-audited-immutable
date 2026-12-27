@@ -1,0 +1,15 @@
+{
+  "chainId": 1,
+  "blockNumber": 26716496,
+  "blockHash": "0x9a283312d275a28a9436afe1154b03c596140450b5d89f97939fdecd8f6a5f54",
+  "address": "0x7e84608894f8e5138611166845c68C63F5d9B6f5",
+  "runtimeBytes": 20962,
+  "runtimeKeccak256": "0x69634aa5eb5af98f2f8f55fb72638d2f491dcae060d507414b2244aaa4bf5272",
+  "name": "Tiled Planes Sound World",
+  "symbol": "PLNSND",
+  "treasury": "0x293a101C65A367263141E0F354f1c6fCD190CEf3",
+  "mintFeeWei": "5000000000000000",
+  "maxSupply": 10000,
+  "totalSupply": 0,
+  "limitations": "Read-only Ethereum mainnet observation at the requester-specified block, not explorer source verification. Fork integration changes local fork state only."
+}

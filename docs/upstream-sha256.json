@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/identity-md-launches/launch-3921-build-test-independently-review",
+  "commit": "9564be79adf5e28b8b50e4e5de187158dba4a7da",
+  "archiveSha256": "dc412628a25d10fb5aec75afc115092d9d4d5160e68118b11b1863bc7bd3bb8e",
+  "originalFilesSha256": {
+    "DEPENDENCIES.md": "3a87125706743b9d68bd83fefefa067f8ebd6fd21abeb7f7a6e31542ce0270a9",
+    "foundry.toml": "dc9cb1fbe98e0e2301b778f7c0bd06837b0103a67c463584f61c7ca0023be4a5",
+    "script/DeployPlaneLyricCellNFT.s.sol": "20665311b6ae1e1bc318bf07d7c2e19a1b0a3260a0488c9357b1422c160ab875",
+    "src/LyricMetadata.sol": "268129154dfb7bd5c776990c821627907c6b1493cbc967993140f32ef0a8a9d8",
+    "src/PlaneLyricCellNFT.sol": "549db29b2d359609e63ed7f5476a2ba6e65190940b7be2550ffc7b3e6ecae130",
+    "src/TextBuffer.sol": "171d76d81df02291eec31ae383d5698e7e46fb67d086f6869e64172e0ca9b4e2"
+  }
+}

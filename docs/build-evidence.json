@@ -1,0 +1,20 @@
+{
+  "contract": "src/PlaneLyricCellNFT.sol:PlaneLyricCellNFT",
+  "compiler": "0.8.26",
+  "evmVersion": "cancun",
+  "optimizerRuns": 200,
+  "viaIR": true,
+  "bytecodeHash": "none",
+  "constructorArgs": [],
+  "constructorPayable": false,
+  "creationBytes": 18789,
+  "runtimeBytes": 17881,
+  "creationKeccak256": "0x8518e5107517148b7e78ea75756edd57d763f9826eb0cc87ab7c8a3702e907d4",
+  "linkReferences": {},
+  "sourceSha256": {
+    "src/LyricMetadata.sol": "ff1589b0e0f8bb86f3568483d773c7c8c6e383b4a7928aab0ff461263159aed8",
+    "src/PlaneLyricCellNFT.sol": "a8c567ff90b9faca4528d3e4754c6c9307bc75285b2884bd751962f9ba915090",
+    "src/TextBuffer.sol": "171d76d81df02291eec31ae383d5698e7e46fb67d086f6869e64172e0ca9b4e2"
+  },
+  "limitations": "Local build evidence only, not a deployment receipt or independent attestation. Creation hash is for the zero-argument application, excluding a factory transaction wrapper."
+}
