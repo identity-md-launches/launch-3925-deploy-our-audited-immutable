@@ -53,9 +53,8 @@ contract MainnetRefusingPayee {
     }
 }
 
-/// @notice Run explicitly with forge test --match-contract MainnetIntegrationTest --fork-url ... --fork-block-number ...
-/// Default offline verification explicitly skips these tests rather than contacting an RPC.
-contract MainnetIntegrationTest is Test {
+/// @dev Shared by tests using the unmodified parent at Ethereum block 26,716,496.
+abstract contract MainnetFixture is Test {
     address internal constant SOUND = 0x7e84608894f8e5138611166845c68C63F5d9B6f5;
     address internal constant TREASURY = 0x293a101C65A367263141E0F354f1c6fCD190CEf3;
     bytes32 internal constant SOUND_CODE_HASH = 0x69634aa5eb5af98f2f8f55fb72638d2f491dcae060d507414b2244aaa4bf5272;
@@ -67,11 +66,12 @@ contract MainnetIntegrationTest is Test {
     address internal minter;
     uint256 internal initialNftBalance;
 
-    function setUp() public {
-        if (block.chainid != 1) {
-            vm.skip(true);
+    function setUp() public virtual {
+        if (block.chainid == 31337) {
+            vm.skip(true, "requires Ethereum mainnet fork at block 26716496");
             return;
         }
+        require(block.chainid == 1, "wrong fork chain");
         require(block.number == 26_716_496, "use pinned mainnet block 26716496");
         require(SOUND.code.length != 0, "fork missing live dependency");
         require(SOUND.codehash == SOUND_CODE_HASH, "live dependency code mismatch");
@@ -84,7 +84,7 @@ contract MainnetIntegrationTest is Test {
         vm.deal(minter, 1 ether);
     }
 
-    function _scaffold(string memory title) private pure returns (Lyric.LyricCellInput memory p) {
+    function _scaffold(string memory title) internal pure returns (Lyric.LyricCellInput memory p) {
         p.title = title;
         p.artist = "Original fork exercise";
         p.totalBeats = 64;
@@ -92,7 +92,7 @@ contract MainnetIntegrationTest is Test {
         p.slices[0] = Lyric.LyricSlice(0, 16, 0, 160, 0, 320000, 4, 8, 0, "An original integration test");
     }
 
-    function _mintSound() private returns (uint256 id) {
+    function _mintSound() internal returns (uint256 id) {
         ILiveSound.SoundWorldInput memory p;
         p.name = "Original integration study";
         p.speedBps = 1000;
@@ -105,11 +105,17 @@ contract MainnetIntegrationTest is Test {
         vm.prank(writer);
         id = live.mintSoundWorld{value: FEE}(p);
     }
+}
 
+/// @notice Run explicitly with forge test --match-contract MainnetIntegrationTest --fork-url ... --fork-block-number ...
+/// Default offline verification explicitly skips these tests rather than contacting an RPC.
+contract MainnetIntegrationTest is MainnetFixture {
     function testForkLiveBaselineAndStandalone() public {
         assertEq(live.name(), "Tiled Planes Sound World");
         assertEq(live.symbol(), "PLNSND");
         assertEq(address(nft.soundNFT()), SOUND);
+        assertEq(nft.HOLDER_BPS(), 7000);
+        assertEq(nft.COMPOSER_BPS(), 1500);
         assertEq(live.treasury(), TREASURY);
         assertEq(live.MINT_FEE(), FEE);
         assertEq(live.totalSupply(), 0);

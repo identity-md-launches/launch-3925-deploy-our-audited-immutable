@@ -34,9 +34,9 @@ contract SoundMock is IPlaneSoundNFT {
     }
 }
 
-abstract contract LyricFixture is Test {
+/// @dev Standalone tests need only the deployed collection and funded actors.
+abstract contract StandaloneFixture is Test {
     Lyric internal nft;
-    SoundMock internal sound;
     address internal alice;
     address internal bob;
     address internal composer;
@@ -50,10 +50,6 @@ abstract contract LyricFixture is Test {
         composer = makeAddr("composer");
         nft = new Lyric();
         treasury = nft.treasury();
-        SoundMock implementation = new SoundMock();
-        vm.etch(SOUND, address(implementation).code);
-        sound = SoundMock(SOUND);
-        sound.set(1, bob, composer);
         vm.deal(alice, 100 ether);
         vm.deal(bob, 100 ether);
         vm.deal(composer, 100 ether);
@@ -123,5 +119,18 @@ abstract contract LyricFixture is Test {
         assertEq(nft.totalSupply(), 0);
         assertEq(nft.totalPendingWithdrawals(), 0);
         assertEq(address(nft).balance, 0);
+    }
+}
+
+/// @dev The original unit suite also exercises synthetic dependency responses.
+abstract contract LyricFixture is StandaloneFixture {
+    SoundMock internal sound;
+
+    function setUp() public virtual override {
+        super.setUp();
+        SoundMock implementation = new SoundMock();
+        vm.etch(SOUND, address(implementation).code);
+        sound = SoundMock(SOUND);
+        sound.set(1, bob, composer);
     }
 }
